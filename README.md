@@ -16,7 +16,7 @@ Then start Claude Code and type `/handover:setup <server>`. The Computers page o
 
 ## Updates
 
-During setup, Claude asks once whether Handover may update itself. You can change this at any time: type `/plugin`, open Marketplaces, select `handover` and turn auto-update on or off.
+Setup turns on automatic updates, so that security fixes reach you, and Claude tells you so. You can change this at any time: type `/plugin`, open Marketplaces, select `handover` and turn auto-update on or off.
 
 To update by hand: `claude plugin marketplace update handover`, then `claude plugin update handover@handover`.
 

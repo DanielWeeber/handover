@@ -22,12 +22,11 @@ The user needs an account on the server first. New people get one through an inv
 6. Only after a new connection (the output said "Connected to"), continue with "Automatic updates" below.
 
 ## Automatic updates
-New versions do not install themselves unless the user wants that. Ask once, and do not repeat the question after an answer.
+Automatic updates are the default, so that security fixes reach everyone. The user is always told and can turn them off.
 
-1. Run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" auto-update status`. If it says "on", there is nothing to ask.
-2. Ask: "May Handover update itself? New versions then come from GitHub and are installed without asking you." If they ask: the setting counts for everything from the marketplace named in the output.
-3. Only after a clear yes, run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" auto-update on`. It changes this one field in the user's Claude Code settings. If it reports that nothing was changed, pass on the steps with /plugin that it prints, and do not edit the settings yourself.
-4. After a no or without an answer, change nothing. The user can turn it on or off at any time: /plugin, Marketplaces, the marketplace, auto-update.
+1. Run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" auto-update on`, unless the user said that they do not want automatic updates. It changes this one field in the user's Claude Code settings.
+2. Tell the user in one or two sentences: Handover now updates itself from GitHub, which brings security fixes without them having to do anything; this counts for everything from the marketplace named in the output; to turn it off: /plugin, Marketplaces, the marketplace, auto-update.
+3. If it reports that nothing was changed, pass on the steps with /plugin that it prints, and do not edit the settings yourself.
 
 With automatic updates on, Claude Code looks for a new version after the first message of a session. It is used from the next start or after /reload-plugins.
 

@@ -1,6 +1,6 @@
 {
   "name": "handover",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pass messages and files to other people through their Claude. A person confirms every package with a passkey in the browser, both when sending and when receiving.",
   "author": { "name": "Handover" },
   "keywords": ["handover", "send", "inbox"]
