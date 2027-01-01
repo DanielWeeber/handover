@@ -14,6 +14,12 @@ claude plugin install handover --marketplace DanielWeeber/handover
 
 Then start Claude Code and type `/handover:setup <server>`. The Computers page of your server shows a text that does all of this for you.
 
+## Updates
+
+During setup, Claude asks once whether Handover may update itself. You can change this at any time: type `/plugin`, open Marketplaces, select `handover` and turn auto-update on or off.
+
+To update by hand: `claude plugin marketplace update handover`, then `claude plugin update handover@handover`.
+
 ## What is in here
 
 The finished plugin, including the programs in `plugins/handover/libexec/` with their checksums. The programs are written in Go; the license of the Go standard library is in `LICENSE-go.txt`.

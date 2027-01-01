@@ -18,6 +18,18 @@ The user needs an account on the server first. New people get one through an inv
 3. Read the first lines of its output once. Tell the user that the page is open and which 6-character code it must show before they confirm with their passkey. If the codes differ, they must not confirm. If the output has a link instead, no browser could be opened: pass the whole link on to the user and to nobody else.
    If the user sees no page, start the command again with `HANDOVER_BROWSER=none` in front, then it prints the link.
 4. When the command ends, report the result. New sessions are connected by themselves; this one with the next message. If the plugin was only installed in this session, tell the user to start a new Claude Code session.
+5. Run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" test-notice` once while the user is there. It shows a notification; macOS may first ask whether Handover may send them. A click on it opens Handover.
+6. Only after a new connection (the output said "Connected to"), continue with "Automatic updates" below.
+
+## Automatic updates
+New versions do not install themselves unless the user wants that. Ask once, and do not repeat the question after an answer.
+
+1. Run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" auto-update status`. If it says "on", there is nothing to ask.
+2. Ask: "May Handover update itself? New versions then come from GitHub and are installed without asking you." If they ask: the setting counts for everything from the marketplace named in the output.
+3. Only after a clear yes, run `"${CLAUDE_PLUGIN_ROOT}/bin/handover" auto-update on`. It changes this one field in the user's Claude Code settings. If it reports that nothing was changed, pass on the steps with /plugin that it prints, and do not edit the settings yourself.
+4. After a no or without an answer, change nothing. The user can turn it on or off at any time: /plugin, Marketplaces, the marketplace, auto-update.
+
+With automatic updates on, Claude Code looks for a new version after the first message of a session. It is used from the next start or after /reload-plugins.
 
 ## Several servers and folders
 - The first connected server is used everywhere. `setup <server> --here` makes the project folder of this session use that server. Commands always use the server of the session, also after changing into another folder.
